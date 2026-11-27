@@ -30,7 +30,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use(
   cors({
     origin: [
-      'https://waste-wise-6yl.vercel.app',
+      'https://waste-wise-6ylv.vercel.app',
       'http://localhost:3000'
     ],
     credentials: true,
