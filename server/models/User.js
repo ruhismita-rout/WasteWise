@@ -1,8 +1,3 @@
-/**
- * User Model
- * Defines the user schema for Citizens, Businesses, and Admins.
- * Handles password hashing before saving and provides password comparison logic.
- */
 
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
@@ -30,7 +25,7 @@ const userSchema = new mongoose.Schema(
       type: String,
       required: [true, 'Please provide a password'],
       minlength: [6, 'Password must be at least 6 characters long'],
-      select: false, // Do not return password by default in queries
+      select: false,
     },
     role: {
       type: String,
@@ -46,32 +41,19 @@ const userSchema = new mongoose.Schema(
     },
   },
   {
-    timestamps: true, // Automatically manages createdAt and updatedAt fields
+    timestamps: true,
   }
 );
 
-/**
- * Pre-save middleware hook that automatically hashes the user's password
- * with bcrypt before saving it to the database, ensuring plain-text passwords
- * are never stored.
- */
-userSchema.pre('save', async function (next) {
+userSchema.pre('save', async function () {
   if (!this.isModified('password')) {
-    return next();
+    return;
   }
 
   const salt = await bcrypt.genSalt(10);
   this.password = await bcrypt.hash(this.password, salt);
-  next();
 });
 
-/**
- * Compares an entered plain-text password with the hashed password stored in the database.
- * Used during user login verification.
- * 
- * @param {string} enteredPassword - The plain-text password entered by the user
- * @returns {Promise<boolean>} True if passwords match, false otherwise
- */
 userSchema.methods.matchPassword = async function (enteredPassword) {
   return await bcrypt.compare(enteredPassword, this.password);
 };
