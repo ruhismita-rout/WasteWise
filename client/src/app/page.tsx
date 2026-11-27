@@ -10,7 +10,10 @@ import Link from 'next/link';
 import { useAuth } from '../context/AuthContext';
 
 export default function Home() {
-  const { isAuthenticated, user } = useAuth();
+  const { isAuthenticated, user } = useAuth() as {
+  isAuthenticated: boolean;
+  user: { role?: string } | null;
+};
 
   return (
     <div className="flex flex-col min-h-[calc(100vh-4rem)]">
