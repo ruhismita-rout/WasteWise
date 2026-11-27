@@ -29,7 +29,10 @@ app.use(express.urlencoded({ extended: true }));
 // Enable CORS for frontend requests
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || 'http://localhost:3000',
+    origin: [
+      'https://waste-wise-6yl.vercel.app',
+      'http://localhost:3000'
+    ],
     credentials: true,
   })
 );
