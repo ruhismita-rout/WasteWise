@@ -1,4 +1,10 @@
 
+/**
+ * User Model
+ * Defines the user schema for Citizens, Businesses, and Admins.
+ * Handles password hashing before saving and provides password comparison logic.
+ */
+
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
@@ -45,6 +51,9 @@ const userSchema = new mongoose.Schema(
   }
 );
 
+/**
+ * Hash password before saving.
+ */
 userSchema.pre('save', async function () {
   if (!this.isModified('password')) {
     return;
@@ -54,6 +63,9 @@ userSchema.pre('save', async function () {
   this.password = await bcrypt.hash(this.password, salt);
 });
 
+/**
+ * Compare entered password with stored hashed password.
+ */
 userSchema.methods.matchPassword = async function (enteredPassword) {
   return await bcrypt.compare(enteredPassword, this.password);
 };
